@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Q-Swap — Queue Helper App</title>
+  <meta name="description" content="Q-Swap: Book helpers to hold your place in line. Save time — hire a helper. Helpers earn flexible income."/>
+  <style>
+    /* ===== Base ===== */
+    :root{
+      --bg: #f7fafc;
+      --card: #ffffff;
+      --muted: #6b7280;
+      --accent: #0f766e; /* teal */
+      --accent-2: #7c3aed; /* purple */
+      --accent-3: #f59e0b; /* amber */
+      --stroke: #e6e9ef;
+      --radius:14px;
+      --maxw:1100px;
+      --pad:20px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #0f172a;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);line-height:1.45}
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px;}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;text-decoration:none;font-weight:700}
+    .secondary{background:transparent;border:2px solid var(--stroke);padding:8px 12px;border-radius:10px}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:28px 0}
+    .eyebrow{display:inline-block;padding:6px 10px;background:#e6fffa;color: #065f46;border-radius:999px;font-weight:700;margin-bottom:12px}
+    h1{font-size:38px;margin:6px 0 10px}
+    p.lead{color:var(--muted);margin:0 0 18px}
+    .hero-ctas{display:flex;gap:12px;margin-top:14px}
+    /* Card grid */
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+    .card{background:var(--card);border-radius:14px;padding:18px;border:1px solid var(--stroke)}
+    .stat{font-size:28px;font-weight:800}
+    /* Features */
+    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbffff);border:1px solid var(--stroke)}
+    .feature h4{margin:8px 0}
+    /* Primary Research - 4 quadrants */
+    .insights{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .insight{display:flex;gap:12px;align-items:center;padding:14px;border-radius:12px;background:#fff;border:1px solid var(--stroke)}
+    .insight .icon{width:56px;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .i-a{background:linear-gradient(135deg,#059669,#10b981)} /* teal */
+    .i-b{background:linear-gradient(135deg,#0ea5e9,#06b6d4)} /* blue */
+    .i-c{background:linear-gradient(135deg,#f97316,#fb923c)} /* orange */
+    .i-d{background:linear-gradient(135deg,#8b5cf6,#7c3aed)} /* purple */
+    .insight .meta{display:flex;flex-direction:column}
+    .insight .meta .big{font-size:22px;font-weight:800}
+    /* Ideation boxes */
+    .ideation{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+    .idea-box{background:#fff;padding:16px;border-radius:12px;border:1px solid var(--stroke);text-align:center}
+    .idea-box h5{margin:8px 0}
+    /* Timeline boxes */
+    .timeline{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .phase{flex:1 1 180px;padding:14px;border-radius:12px;color:#fff;font-weight:700}
+    .p1{background:linear-gradient(90deg,#f97316,#fb923c)}
+    .p2{background:linear-gradient(90deg,#06b6d4,#0891b2)}
+    .p3{background:linear-gradient(90deg,#ef4444,#f97316)}
+    .p4{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+    .p5{background:linear-gradient(90deg,#10b981,#34d399)}
+    .phase small{display:block;font-weight:600;opacity:0.95}
+    /* Wireframe gallery */
+    .gallery{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+    .mock{flex:1 1 240px;background:#fff;border-radius:10px;padding:10px;border:1px solid var(--stroke);text-align:center}
+    .mock .screen{height:320px;background:linear-gradient(180deg,#fff,#f8fafc);border-radius:8px;border:1px dashed var(--stroke);display:flex;align-items:center;justify-content:center;color:var(--muted)}
+    /* Contact */
+    .contact{display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:18px}
+    .form-row{display:flex;gap:8px}
+    input, textarea, select{width:100%;padding:10px;border-radius:8px;border:1px solid var(--stroke)}
+    button.btn{background:var(--accent);color:#fff;padding:10px 14px;border-radius:10px;border:none;font-weight:700}
+    footer{margin-top:28px;padding:18px 0;color:var(--muted);font-size:14px;text-align:center}
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .features{grid-template-columns:repeat(2,1fr)}
+      .ideation{grid-template-columns:repeat(2,1fr)}
+      .insights{grid-template-columns:1fr}
+      .contact{grid-template-columns:1fr}
+    }
+    @media (max-width:640px){
+      .features{grid-template-columns:1fr}
+      .timeline{flex-direction:column}
+      .gallery{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <div class="logo">Q</div>
+        <div>
+          <div style="font-weight:800">Q-Swap</div>
+          <div style="font-size:12px;color:var(--muted)">Queue helper marketplace</div>
+        </div>
+      </a>
+
+      <nav>
+        <a href="#how">How it works</a>
+        <a href="#research">Research</a>
+        <a href="#ideation">Ideation</a>
+        <a href="#timeline">Timeline</a>
+        <a class="cta" href="#book">Book Helper</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div>
+        <div class="eyebrow">Save time • Earn flexibly</div>
+        <h1>Skip the queue — hire someone to hold your spot.</h1>
+        <p class="lead">Q-Swap connects busy customers with local helpers who can stand in line for them. Real-time tracking, secure payments, and ratings build trust. For helpers — instant, flexible earnings.</p>
+
+        <div class="hero-ctas">
+          <a class="cta" href="#book">Book a Helper</a>
+          <a class="secondary" href="#how">How it works</a>
+        </div>
+
+        <div style="margin-top:18px" class="card">
+          <div style="display:flex;gap:12px;align-items:center">
+            <div style="width:72px;height:72px;border-radius:10px;background:linear-gradient(135deg,var(--accent-2),var(--accent));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800">88%</div>
+            <div>
+              <div style="font-weight:800">88% spend 1–2 hrs/week in queues</div>
+              <div style="color:var(--muted)">Primary survey (n=60) — validates the problem</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card" style="text-align:center">
+          <div style="font-weight:800;font-size:20px">Helpers Earn</div>
+          <div style="color:var(--muted);margin-top:8px">Students & part-timers can accept jobs and get instant payouts.</div>
+          <div style="margin-top:12px">
+            <a class="cta" href="#become">Become a Helper</a>
+          </div>
+        </div>
+
+        <div style="height:18px"></div>
+
+        <div class="card" id="book">
+          <div style="font-weight:700">Quick Booking</div>
+          <div style="color:var(--muted);margin:10px 0">Choose place, time, and confirm payment — helpers accept nearby jobs.</div>
+          <div style="display:flex;gap:8px">
+            <input placeholder="Where do you need help?" />
+            <button class="btn">Find</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Features -->
+    <section style="margin-top:18px">
+      <h3>Core Features</h3>
+      <div class="features">
+        <div class="feature">
+          <strong>Real-time tracking</strong>
+          <div style="color:var(--muted);margin-top:8px">Watch your helper's progress and know how many people are ahead.</div>
+        </div>
+        <div class="feature">
+          <strong>Secure payments</strong>
+          <div style="color:var(--muted);margin-top:8px">In-app payments with instant helper payouts to digital wallets.</div>
+        </div>
+        <div class="feature">
+          <strong>Ratings & trust</strong>
+          <div style="color:var(--muted);margin-top:8px">Rating system and verified profiles build reliability.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how" style="margin-top:22px">
+      <h3>How it works</h3>
+      <div class="grid-2" style="margin-top:10px">
+        <div class="card">
+          <h4>1. Book a helper</h4>
+          <p class="muted">Select location, time, and confirm payment. Helpers nearby receive the request.</p>
+        </div>
+        <div class="card">
+          <h4>2. Helper accepts & waits</h4>
+          <p class="muted">Helper arrives, joins the queue, and updates status.</p>
+        </div>
+        <div class="card">
+          <h4>3. Real-time updates</h4>
+          <p class="muted">Receive live progress alerts and contact your helper if needed.</p>
+        </div>
+        <div class="card">
+          <h4>4. Complete & rate</h4>
+          <p class="muted">Once it's your turn, the helper transfers the spot and you rate the experience.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section id="research" style="margin-top:22px">
+      <h3>Primary Survey Insights</h3>
+      <p class="muted">Assess queue challenges, willingness to pay, and interest in earning (n = 60).</p>
+
+      <div class="insights" style="margin-top:12px">
+        <div class="insight">
+          <div class="icon i-a">⏳</div>
+          <div class="meta">
+            <div class="big">88%</div>
+            <div class="muted">spend 1–2 hours weekly in queues</div>
+            <div style="margin-top:6px;color:var(--muted)">75% abandoned tasks due to long lines</div>
+          </div>
+        </div>
+
+        <div class="insight">
+          <div class="icon i-b">💸</div>
+          <div class="meta">
+            <div class="big">78%</div>
+            <div class="muted">would use a queue-holding service</div>
+            <div style="margin-top:6px;color:var(--muted)">95% willing to pay ₹50–₹150/hr depending on urgency</div>
+          </div>
+        </div>
+
+        <div class="insight">
+          <div class="icon i-c">👨‍🎓</div>
+          <div class="meta">
+            <div class="big">92%</div>
+            <div class="muted">of students & part-timers interested in earning as helpers</div>
+            <div style="margin-top:6px;color:var(--muted)">60% prefer instant digital payouts</div>
+          </div>
+        </div>
+
+        <div class="insight">
+          <div class="icon i-d">📱</div>
+          <div class="meta">
+            <div class="big">91%</div>
+            <div class="muted">prefer a mobile app with real-time tracking</div>
+            <div style="margin-top:6px;color:var(--muted)">70% want ratings & reviews for trust</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ideation -->
+    <section id="ideation" style="margin-top:22px">
+      <h3>Report on Ideation / Brainstorming</h3>
+      <p class="muted">Simple summary of our creative process and the selected outcome.</p>
+
+      <div class="ideation" style="margin-top:12px">
+        <div class="idea-box">
+          <strong>Problem</strong>
+          <h5>Long queues waste time</h5>
+          <div class="muted">Frustration and productivity loss.</div>
+        </div>
+        <div class="idea-box">
+          <strong>Ideas</strong>
+          <h5>Mind mapping & group talks</h5>
+          <div class="muted">Token systems, appointments, helpers.</div>
+        </div>
+        <div class="idea-box">
+          <strong>Sketching</strong>
+          <h5>Wireframes & flows</h5>
+          <div class="muted">Quick screens for booking & tracking.</div>
+        </div>
+        <div class="idea-box">
+          <strong>Alternatives</strong>
+          <h5>Extensions vs dedicated app</h5>
+          <div class="muted">Delivery apps vs dedicated Q-Swap (chosen).</div>
+        </div>
+        <div class="idea-box">
+          <strong>Outcome</strong>
+          <h5>Create our own app</h5>
+          <div class="muted">Connect customers with helpers — Q-Swap.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Timeline -->
+    <section id="timeline" style="margin-top:22px">
+      <h3>Plan of Action / Timeline</h3>
+      <div class="timeline">
+        <div class="phase p1">
+          Phase 1<br><small>Weeks 1–2</small><br style="margin-top:4px;font-weight:600">Research & Ideation
+        </div>
+        <div class="phase p2">
+          Phase 2<br><small>Weeks 3–4</small><br style="margin-top:4px;font-weight:600">Design
+        </div>
+        <div class="phase p3">
+          Phase 3<br><small>Weeks 5–8</small><br style="margin-top:4px;font-weight:600">Development
+        </div>
+        <div class="phase p4">
+          Phase 4<br><small>Weeks 9–10</small><br style="margin-top:4px;font-weight:600">Testing & Feedback
+        </div>
+        <div class="phase p5">
+          Phase 5<br><small>Weeks 11–12</small><br style="margin-top:4px;font-weight:600">Deployment & Launch
+        </div>
+      </div>
+
+      <div style="margin-top:12px" class="gallery">
+        <div class="mock">
+          <div class="screen">Wireframe: Login / Signup</div>
+        </div>
+        <div class="mock">
+          <div class="screen">Wireframe: Home & Book</div>
+        </div>
+        <div class="mock">
+          <div class="screen">Wireframe: Tracking</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- App outline quick view -->
+    <section style="margin-top:22px">
+      <h3>App Quick Outline</h3>
+      <div class="card" style="margin-top:8px">
+        <strong>Key screens:</strong>
+        <ul style="color:var(--muted);margin:8px 0 0 18px">
+          <li>Login / Signup (customer / helper)</li>
+          <li>Home: Search, Book a Helper</li>
+          <li>Booking Screen: Location, ETA, Confirm & Pay</li>
+          <li>Helper Dashboard: New jobs, Queue timer, Payouts</li>
+          <li>Tracking & Notifications, Ratings & Reviews</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section style="margin-top:22px">
+      <h3>Contact & Get Involved</h3>
+      <div class="contact">
+        <div class="card">
+          <p class="muted">Interested in trying Q-Swap or partnering with us? Send a message and we’ll get back to you.</p>
+          <form id="contactForm">
+            <div style="margin-top:10px" class="form-row"><input id="name" placeholder="Your name" required/></div>
+            <div style="margin-top:10px" class="form-row"><input id="email" placeholder="Email or phone" required/></div>
+            <div style="margin-top:10px"><textarea id="message" rows="5" placeholder="Message"></textarea></div>
+            <div style="margin-top:12px"><button class="btn" type="submit">Send Message</button></div>
+            <div id="formMsg" style="margin-top:10px;color:green;display:none;font-weight:700">Thanks — we received your message.</div>
+          </form>
+        </div>
+
+        <div class="card">
+          <h4 style="margin-top:0">Become a Helper</h4>
+          <p class="muted">Flexible, local jobs — accept nearby queue requests and earn instantly.</p>
+          <div style="margin-top:12px">
+            <a class="cta" href="#become">Sign up as Helper</a>
+          </div>
+
+          <div style="margin-top:18px">
+            <h5>Pricing (example)</h5>
+            <p class="muted">₹50–₹150 / hour depending on urgency & location</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Q-Swap — Convert wasted time into value • Built with simple static prototype.
+    </footer>
+  </div>
+
+  <script>
+    // small interactions
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // contact form trivial handler
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if(!name || !email){ alert('Please fill name and contact'); return; }
+      // show success msg (placeholder - no backend)
+      document.getElementById('formMsg').style.display = 'block';
+      form.reset();
+      setTimeout(() => document.getElementById('formMsg').style.display = 'none', 3500);
+    });
+
+    // smooth scroll for nav links
+    document.querySelectorAll('nav a').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        const href = a.getAttribute('href');
+        if(href.startsWith('#')){
+          ev.preventDefault();
+          const el = document.querySelector(href);
+          if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      })
+    });
+  </script>
+</body>
+</html>
